@@ -1,15 +1,18 @@
 //my First use of typescript init?
 import { App } from "@slack/bolt"; //wait wasnt semicolumn like optional here??
 import { config } from "dotenv";
+import {    VercelReceiver } from "@vercel/slack-bolt";
 
 config();
+
+const receiver = new VercelReceiver();
 
 const app = new App({
     token: process.env.SLACK_BOT_TOKEN!,
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
+    receiver,deferInitialization:true,
 });
 
-(async()=>{
     //Welocome Messaage
     app.event('member_joined_channel',async ({event,say})=>{
         if(event.channel=== process.env.CHANNEL_ID!){
@@ -65,8 +68,7 @@ const app = new App({
       await respond(command.text.split(" ").reverse().join(" "));
     });
 
-    await app.start(process.env.PORT || 3000);
-    app.logger.info('Your Slack bot is running');
-})();
+    export default {fetch: receiver.fetch};
+
 
 
