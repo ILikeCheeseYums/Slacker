@@ -12,5 +12,6 @@
 - greets the user when leaving or joining the channel
 
 ---
-
-thats about
+### Additonal info
+- code is meant to be Hosted on nest
+- and most importantly Merry Christmas to the reviewers :3
